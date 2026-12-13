@@ -26,6 +26,15 @@
     --type-sub2: 0.9375rem;                       /* 15px        | 400 */
     --type-caption: 0.75rem;                      /* 12px        | 400 / 500 */
 
+    /* Mobile Button Standard tokens (applied <= 768px) */
+    --m-btn-cta-h: 42px;
+    --m-btn-cta-fs: 0.8125rem;   /* 13px */
+    --m-btn-nav-h: 36px;
+    --m-btn-chip-h: 32px;
+    --m-btn-chip-fs: 0.75rem;    /* 12px */
+    --m-btn-icon: 36px;
+    --m-btn-fab: 42px;
+
     /* Consistent spacing scale */
     --space-xs: 8px;
     --space-sm: 16px;
@@ -792,22 +801,22 @@ img {
 }
 
 .cv-action-btn--primary {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #0c0c10;
+    background: var(--text);
+    border-color: var(--text);
+    color: var(--bg);
 }
 
 [data-theme="light"] .cv-action-btn--primary {
-    color: #ffffff;
+    color: var(--bg);
 }
 
 .cv-action-btn--primary:hover {
     transform: translateY(-1px);
-    box-shadow: 0 6px 20px rgba(200, 255, 0, 0.28);
+    opacity: 0.9;
 }
 
 [data-theme="light"] .cv-action-btn--primary:hover {
-    box-shadow: 0 6px 20px rgba(0, 170, 255, 0.3);
+    opacity: 0.9;
 }
 
 .cv-close-btn {
@@ -834,6 +843,25 @@ img {
 
 [data-theme="light"] .cv-close-btn:hover {
     background: rgba(15, 23, 42, 0.12);
+}
+
+.cv-modal-sheet--pdf {
+    width: min(940px, 100%);
+    height: min(88vh, 940px);
+}
+
+.cv-modal-body--pdf {
+    flex: 1;
+    padding: 0;
+    overflow: hidden;
+    background: #1a1a20;
+}
+
+.cv-pdf-frame {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
 }
 
 .cv-modal-body {
@@ -1016,11 +1044,28 @@ img {
     .cv-doc-grid {
         grid-template-columns: 1fr;
     }
+    .cv-modal-sheet--pdf {
+        height: 85vh;
+    }
     .cv-modal-body {
         padding: 20px;
     }
+    .cv-modal-body.cv-modal-body--pdf {
+        padding: 0;
+    }
+    .cv-action-btn {
+        width: var(--m-btn-icon);
+        height: var(--m-btn-icon);
+        padding: 0;
+        justify-content: center;
+        border-radius: 50%;
+    }
     .cv-action-btn span {
         display: none;
+    }
+    .cv-close-btn {
+        width: var(--m-btn-icon);
+        height: var(--m-btn-icon);
     }
 }
 
@@ -1260,10 +1305,15 @@ img {
     margin-top: 0;
 }
 
-/* Desktop: naikkan foto sedikit supaya wajah tidak tertutup marquee */
+/* Desktop: posisikan foto menempel rata di bawah dan sedikit lebih tinggi */
 @media (min-width: 769px) {
-    .hero-photo-wrap {
-        padding-bottom: clamp(64px, 12vh, 130px);
+    .hero .hero-photo-wrap {
+        bottom: 0;
+        padding-bottom: 0;
+    }
+    .hero .hero-photo {
+        height: 96%;
+        max-height: 980px;
     }
 }
 
@@ -1990,19 +2040,19 @@ img {
 .premium-list-item.block-layout {
     flex-direction: column;
     align-items: stretch;
-    padding: 36px 0;
+    padding: 30px 0;
 }
 
 .premium-list-item.block-layout:hover {
-    padding: 36px 16px 36px 18px;
+    padding: 30px 16px 30px 18px;
 }
 
 .list-item-header {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
+    align-items: center;
     gap: 16px;
-    margin-bottom: 18px;
+    margin-bottom: 0;
 }
 
 .list-item-meta-left {
@@ -2430,7 +2480,7 @@ img {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 34px 0;
+    padding: 32px 0;
     border-bottom: 1px solid var(--border);
     transition: padding 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, border-color 0.25s ease;
     color: var(--text);
@@ -2498,7 +2548,7 @@ img {
     transform: translateX(8px);
 }
 
-/* Left side: number + title */
+/* Left side: company / instansi */
 .work-item-left {
     display: flex;
     align-items: center;
@@ -2916,9 +2966,39 @@ img {
     .manifesto-left { flex: 0 0 100%; }
     .manifesto-right { flex: 0 0 100%; }
     .manifesto-bottom { flex-direction: column; align-items: flex-start; gap: 40px; }
-    .work-item { flex-direction: column; align-items: flex-start; gap: 8px; padding: 24px 0; }
-    .work-item-left { gap: 12px; }
-    .work-item-right { align-items: flex-start; flex-direction: row; gap: 12px; align-items: center; }
+    .work-item {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding: 22px 0;
+    }
+    .work-item-left {
+        width: 100%;
+    }
+    .work-item-right {
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 14px;
+    }
+    .work-category {
+        flex: 1;
+        min-width: 0;
+        text-align: left;
+        white-space: normal;
+        font-size: 0.875rem;
+        font-weight: 400;
+        color: var(--muted);
+        line-height: 1.4;
+    }
+    .work-year {
+        flex-shrink: 0;
+        white-space: nowrap;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+    }
     .work-list-header { flex-direction: column; align-items: flex-start; gap: 4px; }
 
     .container { padding: 0 20px; }
@@ -3154,14 +3234,8 @@ img {
 }
 
 /* ========================
-   WORK-ITEM — extended layout (experience section)
+   WORK-ITEM — extended layout helpers (unused legacy)
    ======================== */
-.work-item {
-    flex-wrap: wrap;
-    align-items: flex-start;
-    gap: 0;
-}
-
 .work-item-main {
     flex: 1;
     display: flex;
@@ -3696,6 +3770,90 @@ img {
     }
 }
 
+/* ========================================================
+   MOBILE BUTTON DESIGN STANDARD (<= 768px)
+   1. CTA Pill (Hubungi Saya, Salin Email, Lihat CV): 42px height, 13px
+   2. Hire Me Circle: 112x112px circular button (original style preserved)
+   3. Topbar Pill & Icon (CV ↗, Hamburger): 36px height
+   4. Filter Chip: 32px height, 12px
+   5. Icon Circle (Project Arrow, Modal Actions/Close): 36x36px
+   6. Floating FAB (Theme Toggle): 42x42px
+   ======================================================== */
+@media (max-width: 768px) {
+    /* 1. Hire Me — preserve original circular button proportionally on mobile */
+    .manifesto-btn-wrapper {
+        padding: 0;
+        margin: 24px 0 0;
+    }
+    .circle-btn.liquid-btn {
+        width: 112px;
+        height: 112px;
+        border-radius: 50%;
+        font-size: 0.88rem;
+    }
+
+    /* 2. CTA Pills — balanced width, height, typography */
+    .footer-cta-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        width: 100%;
+        max-width: 360px;
+        margin: 0 auto;
+    }
+    .footer-primary-pill,
+    .footer-copy-btn {
+        width: 100%;
+        height: var(--m-btn-cta-h);
+        padding: 0 14px;
+        font-size: var(--m-btn-cta-fs);
+        font-weight: 600;
+        justify-content: center;
+        white-space: nowrap;
+    }
+
+    .mobile-cv-btn {
+        height: var(--m-btn-cta-h);
+        font-size: var(--m-btn-cta-fs);
+    }
+
+    /* 2. Topbar Pill & Hamburger — symmetrical 36px pair */
+    .nav-cv-btn {
+        height: var(--m-btn-nav-h);
+        padding: 0 13px 0 14px;
+        font-size: 0.75rem;
+    }
+    .hamburger {
+        width: var(--m-btn-icon);
+        height: var(--m-btn-icon);
+    }
+
+    /* 3. Filter Chips — uniform 32px */
+    .projects-filters {
+        gap: 6px;
+    }
+    .proj-filter-btn {
+        height: var(--m-btn-chip-h);
+        padding: 0 13px;
+        font-size: var(--m-btn-chip-fs);
+    }
+
+    /* 4. Icon Circles — uniform 36x36px */
+    .project-arrow,
+    .proj-modal-close {
+        width: var(--m-btn-icon);
+        height: var(--m-btn-icon);
+    }
+
+    /* 5. Floating Theme FAB — uniform 42x42px */
+    .theme-btn-float {
+        bottom: 18px;
+        right: 18px;
+        width: var(--m-btn-fab);
+        height: var(--m-btn-fab);
+    }
+}
+
 @media (max-width: 560px) {
     .projects-header {
         flex-direction: column;
@@ -3706,14 +3864,6 @@ img {
     .projects-toolbar {
         margin-bottom: 24px;
         gap: 12px;
-    }
-    .projects-filters {
-        gap: 6px;
-    }
-    .proj-filter-btn {
-        height: 30px;
-        padding: 0 12px;
-        font-size: 0.74rem;
     }
     .projects-count {
         display: none;
@@ -3738,39 +3888,12 @@ img {
         font-size: 1.0625rem;
         line-height: 1.3;
     }
-    .work-item-right {
-        flex-wrap: wrap;
-        gap: 6px 10px;
-    }
-    .work-category {
-        white-space: normal;
-        text-align: left;
-    }
     .premium-tag {
         white-space: normal;
     }
     .project-arrow {
         display: inline-flex;
-        width: 34px;
-        height: 34px;
         flex-shrink: 0;
-    }
-    .manifesto-btn-wrapper {
-        padding: 0;
-        margin: 20px 0 0;
-    }
-    .circle-btn.liquid-btn {
-        width: 112px;
-        height: 112px;
-        font-size: 0.88rem;
-    }
-    .footer-cta-actions {
-        width: 100%;
-    }
-    .footer-primary-pill,
-    .footer-copy-btn {
-        flex: 1;
-        justify-content: center;
     }
     .proj-modal-row {
         grid-template-columns: 1fr;
@@ -3782,22 +3905,12 @@ img {
     .container {
         padding: 0 20px;
     }
-    .work-item-right {
-        flex-wrap: wrap;
-        gap: 6px 10px;
-    }
     .footer-sitemap-grid {
         grid-template-columns: 1fr;
         gap: 24px;
     }
     .footer-card {
         padding: 24px 20px 28px;
-    }
-    .theme-btn-float {
-        bottom: 18px;
-        right: 18px;
-        width: 42px;
-        height: 42px;
     }
 }
 /* ========================
